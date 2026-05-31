@@ -1,0 +1,27 @@
+# Environment
+.env
+.env.local
+
+# .NET
+**/bin/
+**/obj/
+*.user
+
+# Node
+node_modules/
+dist/
+.nx/cache/
+
+# NX
+tmp/
+
+# Supabase
+supabase/.temp/
+supabase/functions/.cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code
+.claude/
