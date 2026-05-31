@@ -1,0 +1,31 @@
+{
+  "common": { "submitting": "Submitting..." },
+  "permit": {
+    "apply": {
+      "title": "Apply for Building Permit",
+      "address": "Property Address",
+      "plotArea": "Plot Area (sq. m)",
+      "type": "Construction Type",
+      "submit": "Submit Application",
+      "success": "Application submitted successfully. You will receive a confirmation.",
+      "error": "Submission failed. Please try again or contact the helpdesk."
+    },
+    "type": {
+      "residential": "Residential",
+      "commercial": "Commercial",
+      "industrial": "Industrial"
+    }
+  },
+  "review": {
+    "queue": {
+      "title": "Pending Permit Applications",
+      "permitNo": "Permit No.",
+      "applicant": "Applicant",
+      "address": "Property Address",
+      "submitted": "Submitted On",
+      "action": "Action",
+      "review": "Review",
+      "empty": "No applications pending review."
+    }
+  }
+}

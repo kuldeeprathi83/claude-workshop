@@ -1,0 +1,25 @@
+{
+  "name": "portal-web",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/portal-web/src",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "@nx/vite:build",
+      "options": { "outputPath": "dist/apps/portal-web" }
+    },
+    "serve": {
+      "executor": "@nx/vite:dev-server",
+      "options": { "buildTarget": "portal-web:build", "port": 4200 }
+    },
+    "test": {
+      "executor": "@nx/vite:test",
+      "options": { "reportsDirectory": "../../docs/test-report/portal-web" }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "options": { "lintFilePatterns": ["apps/portal-web/**/*.{ts,tsx}"] }
+    }
+  },
+  "tags": ["scope:frontend", "type:app"]
+}

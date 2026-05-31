@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuildNow Telangana — Building Permit Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#" class="nav__brand">
+        <div class="nav__logo-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <span>Build<span class="accent">Now</span></span>
+        <div class="nav__state-pill">Telangana</div>
+      </a>
+      <nav class="nav__links" id="navLinks">
+        <a href="#features">How It Works</a>
+        <a href="#modules">Modules</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn btn--nav">Apply Now →</a>
+      </nav>
+      <button class="nav__toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <!-- animated background -->
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero__noise" aria-hidden="true"></div>
+
+    <div class="container hero__content">
+      <div class="hero__left">
+        <div class="hero__badge" id="heroBadge">
+          <span class="hero__badge-dot"></span>
+          Government of Telangana &nbsp;·&nbsp; Official Digital Portal
+        </div>
+
+        <h1 class="hero__h1" id="heroH1">
+          <span class="hero__h1-line">Building Permits.</span>
+          <span class="hero__h1-line hero__h1-line--accent">Now Online.</span>
+        </h1>
+
+        <p class="hero__sub">
+          Every citizen deserves a fast, transparent path to their building permit —
+          no queues, no confusion. Apply, pay and track entirely online.
+        </p>
+
+        <div class="hero__cta">
+          <a href="#modules" class="btn btn--primary">
+            <span>Start Application</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#features" class="btn btn--ghost">See How It Works</a>
+        </div>
+
+        <div class="hero__stats">
+          <div class="hero__stat">
+            <span class="hero__stat-num" data-target="24000" data-suffix="+">0</span>
+            <span class="hero__stat-label">Permits Issued</span>
+          </div>
+          <div class="hero__stat-sep"></div>
+          <div class="hero__stat">
+            <span class="hero__stat-num" data-target="33" data-suffix="">0</span>
+            <span class="hero__stat-label">Districts Covered</span>
+          </div>
+          <div class="hero__stat-sep"></div>
+          <div class="hero__stat">
+            <span class="hero__stat-num" data-target="48" data-suffix="h">0</span>
+            <span class="hero__stat-label">Avg. Approval Time</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__right" id="heroRight">
+        <div class="hero__card-mock">
+          <div class="mock__header">
+            <div class="mock__dots">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="mock__title">Permit Application</div>
+            <div class="mock__status mock__status--active">● Live</div>
+          </div>
+          <div class="mock__body">
+            <div class="mock__label">Applicant</div>
+            <div class="mock__value">Rajesh Kumar</div>
+            <div class="mock__label">Permit No.</div>
+            <div class="mock__value accent">TS-BP-2025-04821</div>
+            <div class="mock__label">Property</div>
+            <div class="mock__value">Plot 14, Banjara Hills, Hyderabad</div>
+            <div class="mock__label">Status</div>
+            <div class="mock__progress-wrap">
+              <div class="mock__steps">
+                <div class="mock__step mock__step--done">Submitted</div>
+                <div class="mock__step mock__step--done">Verified</div>
+                <div class="mock__step mock__step--active">Review</div>
+                <div class="mock__step">Approved</div>
+              </div>
+              <div class="mock__bar"><div class="mock__bar-fill" id="mockBarFill"></div></div>
+            </div>
+            <div class="mock__label" style="margin-top:1rem">Payment</div>
+            <div class="mock__paid">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              ₹ 4,800 — Paid via UPI
+            </div>
+          </div>
+          <div class="mock__footer">
+            <span>Last updated: Today, 11:34 AM</span>
+            <button class="mock__dl-btn">Download PDF</button>
+          </div>
+        </div>
+        <!-- floating tags -->
+        <div class="mock__tag mock__tag--1">🔒 Encrypted</div>
+        <div class="mock__tag mock__tag--2">✅ GHMC Approved</div>
+        <div class="mock__tag mock__tag--3">📱 Mobile Ready</div>
+      </div>
+    </div>
+
+    <div class="hero__scroll-hint" aria-hidden="true">
+      <div class="hero__scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- FEATURES / HOW IT WORKS -->
+  <section class="features section" id="features">
+    <div class="container">
+      <div class="section__header">
+        <p class="eyebrow">How It Works</p>
+        <h2 class="section__h2">Three steps. That's all.</h2>
+        <p class="section__sub">From registration to approved permit — entirely online, entirely transparent.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step__num">01</div>
+          <div class="step__icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <h3>Register &amp; Apply</h3>
+          <p>Create your citizen account and complete the guided digital application with property details and construction type.</p>
+        </div>
+        <div class="step__connector reveal"><div class="step__connector-line"></div></div>
+        <div class="step reveal">
+          <div class="step__num">02</div>
+          <div class="step__icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
+          </div>
+          <h3>Pay &amp; Upload Docs</h3>
+          <p>Pay fees via UPI, Net Banking or Cards. Upload site plan, ownership proof, NOC and structural drawings securely.</p>
+        </div>
+        <div class="step__connector reveal"><div class="step__connector-line"></div></div>
+        <div class="step reveal">
+          <div class="step__num">03</div>
+          <div class="step__icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h3>Track &amp; Download</h3>
+          <p>Monitor your application in real time. Once approved, download the official permit certificate instantly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULES -->
+  <section class="modules section" id="modules">
+    <div class="container">
+      <div class="section__header">
+        <p class="eyebrow">Portal Modules</p>
+        <h2 class="section__h2">Built for citizens. Backed by government.</h2>
+        <p class="section__sub">Every feature you need — from application to payment — in one unified portal.</p>
+      </div>
+
+      <div class="module-grid">
+
+        <article class="mcard reveal" tabindex="0">
+          <div class="mcard__glow"></div>
+          <div class="mcard__icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+          </div>
+          <div class="mcard__body">
+            <h3 class="mcard__title">Citizen Dashboard</h3>
+            <p class="mcard__desc">Unified view of every application you've filed — draft, submitted, under review, approved, rejected — with live status and complete audit trail.</p>
+            <ul class="mcard__features">
+              <li>Real-time permit tracking</li>
+              <li>Document vault &amp; history</li>
+              <li>SMS &amp; email notifications</li>
+            </ul>
+          </div>
+          <div class="mcard__footer">
+            <span class="mcard__tag">Live</span>
+            <span class="mcard__arrow">→</span>
+          </div>
+        </article>
+
+        <article class="mcard mcard--featured reveal" tabindex="0">
+          <div class="mcard__glow mcard__glow--featured"></div>
+          <div class="mcard__ribbon">Most Used</div>
+          <div class="mcard__icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+              <line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/>
+            </svg>
+          </div>
+          <div class="mcard__body">
+            <h3 class="mcard__title">Apply for Permission</h3>
+            <p class="mcard__desc">Submit a new building permit with guided smart forms, mandatory document checklists, and auto-generated permit numbers the moment you apply.</p>
+            <ul class="mcard__features">
+              <li>Residential, Commercial, Industrial</li>
+              <li>Smart document checklist</li>
+              <li>Auto permit number assignment</li>
+            </ul>
+          </div>
+          <div class="mcard__footer">
+            <span class="mcard__tag mcard__tag--accent">Core Module</span>
+            <span class="mcard__arrow">→</span>
+          </div>
+        </article>
+
+        <article class="mcard reveal" tabindex="0">
+          <div class="mcard__glow"></div>
+          <div class="mcard__icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
+          </div>
+          <div class="mcard__body">
+            <h3 class="mcard__title">Payment Module</h3>
+            <p class="mcard__desc">Pay permit fees securely with UPI, Net Banking or Cards. Auto-generated fee calculator based on plot area and construction type.</p>
+            <ul class="mcard__features">
+              <li>UPI / Net Banking / Cards</li>
+              <li>Fee calculator by plot area</li>
+              <li>Instant digital receipt</li>
+            </ul>
+          </div>
+          <div class="mcard__footer">
+            <span class="mcard__tag">Secure</span>
+            <span class="mcard__arrow">→</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="trust-strip">
+    <div class="container trust-strip__inner">
+      <div class="trust-item"><span>🔒</span> End-to-end Encrypted</div>
+      <div class="trust-sep"></div>
+      <div class="trust-item"><span>🏛️</span> Govt. of Telangana Certified</div>
+      <div class="trust-sep"></div>
+      <div class="trust-item"><span>📱</span> Mobile &amp; Web Compatible</div>
+      <div class="trust-sep"></div>
+      <div class="trust-item"><span>⚡</span> 24 × 7 Uptime</div>
+      <div class="trust-sep"></div>
+      <div class="trust-item"><span>🌐</span> Multi-state SaaS Platform</div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section class="contact section" id="contact">
+    <div class="container contact__inner">
+      <div class="contact__left reveal">
+        <p class="eyebrow">Contact Us</p>
+        <h2 class="section__h2">We're here to help.</h2>
+        <p class="contact__desc">Have a question about your permit or need technical support? Our team responds within one business day.</p>
+        <div class="contact__cards">
+          <div class="contact__info-card">
+            <div class="contact__info-icon">✉️</div>
+            <div>
+              <div class="contact__info-label">Email</div>
+              <a href="mailto:kuldeepdigital@gmail.com" class="contact__email">kuldeepdigital@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact__info-card">
+            <div class="contact__info-icon">🕐</div>
+            <div>
+              <div class="contact__info-label">Support Hours</div>
+              <div class="contact__info-val">Mon – Fri, 9 AM – 6 PM IST</div>
+            </div>
+          </div>
+          <div class="contact__info-card">
+            <div class="contact__info-icon">📍</div>
+            <div>
+              <div class="contact__info-label">Jurisdiction</div>
+              <div class="contact__info-val">Telangana State, India</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact__form reveal" id="contactForm" novalidate>
+        <h3 class="form__heading">Send a Message</h3>
+        <div class="form__row">
+          <div class="form__group">
+            <label for="fname">Full Name</label>
+            <input type="text" id="fname" name="name" placeholder="Rahul Sharma" required />
+            <span class="form__err" id="fnameErr"></span>
+          </div>
+          <div class="form__group">
+            <label for="femail">Email</label>
+            <input type="email" id="femail" name="email" placeholder="you@email.com" required />
+            <span class="form__err" id="femailErr"></span>
+          </div>
+        </div>
+        <div class="form__group">
+          <label for="fsubject">Subject</label>
+          <select id="fsubject" name="subject" required>
+            <option value="" disabled selected>Select a topic…</option>
+            <option>Permit Application</option>
+            <option>Payment Issue</option>
+            <option>Technical Support</option>
+            <option>Other</option>
+          </select>
+          <span class="form__err" id="fsubjectErr"></span>
+        </div>
+        <div class="form__group">
+          <label for="fmsg">Message</label>
+          <textarea id="fmsg" name="message" rows="4" placeholder="Describe your query…" required></textarea>
+          <span class="form__err" id="fmsgErr"></span>
+        </div>
+        <button class="btn btn--primary btn--full" type="submit" id="formSubmit">Send Message →</button>
+        <p class="form__success" id="formSuccess"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        Build<span class="accent">Now</span> Telangana
+      </div>
+      <p class="footer__copy">© 2025 Government of Telangana · All rights reserved · Built with Claude-Workshop SaaS Platform</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+version: "3.9"
+
+services:
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - api-gateway
+
+  api-gateway:
+    build: ../services/api-gateway
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - Supabase__Url=http://supabase-kong:8000
+      - Supabase__AnonKey=${SUPABASE_ANON_KEY}
+    ports:
+      - "8080:8080"
+
+  permit-service:
+    build: ../services/permit-service
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__Supabase=${SUPABASE_DB_URL}
+    deploy:
+      replicas: 2
+
+  user-service:
+    build: ../services/user-service
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__Supabase=${SUPABASE_DB_URL}
+
+  document-service:
+    build: ../services/document-service
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__Supabase=${SUPABASE_DB_URL}
+      - Supabase__StorageBucket=permit-docs
+
+  notification-service:
+    build: ../services/notification-service
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__Supabase=${SUPABASE_DB_URL}
+
+  mcp-server:
+    build: ../mcp/mcp-server
+    environment:
+      - SUPABASE_URL=http://supabase-kong:8000
+      - SUPABASE_SERVICE_KEY=${SUPABASE_SERVICE_KEY}
+      - API_GATEWAY_URL=http://api-gateway:8080
+    ports:
+      - "3100:3100"
